@@ -68,7 +68,7 @@ The basic command-line usage of the `jp` tool is simply piping data to the tool 
 A script can be defined inline using the `-l` parameter:
 
 ```bash
-$ echo '{"strings": [ "a", "b", "c" ]}' | jp -l 'select(".strings").map(s => s.toUpperCase()) -m json'
+$ echo '{"strings": [ "a", "b", "c" ]}' | jp -l 'select(".strings").map(s => s.toUpperCase())' -m json
 "A"
 "B"
 "C"
@@ -83,7 +83,7 @@ module.exports = () => select(".strings").map(s => s.toUpperCase())
 ```
 
 ```bash
-$ echo '{"strings": [ "a", "b", "c" ]}' | jp ./process.js -m json'
+$ echo '{"strings": [ "a", "b", "c" ]}' | jp ./process.js -m json
 "A"
 "B"
 "C"
